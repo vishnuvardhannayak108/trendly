@@ -1,5 +1,10 @@
 import json
+from pathlib import Path
+
 from models import Orders, Customer
+
+
+ORDERS_PATH = Path(__file__).resolve().parents[1] / "data" / "orders.json"
 
 
 class OrderService:
@@ -10,7 +15,7 @@ class OrderService:
         self.load_data()
 
     def load_data(self):
-        with open("data/orders.json", "r") as file:
+        with open(ORDERS_PATH, "r", encoding="utf-8") as file:
             data = json.load(file)
 
         # load customers

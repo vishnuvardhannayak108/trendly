@@ -19,7 +19,7 @@ policy_search = PolicySearchTool(vector_store)
 
 eligibility = EligibilityCheck(order_lookup)
 
-return_action = ReturnAction()
+return_action = ReturnAction(eligibility)
 
 escalate = Escalate()
 
@@ -47,15 +47,9 @@ def eligibility_check_tool(order_id: str):
 @tool
 def create_return_tool(order_id: str):
     """
-    Create a return request.
+    Create a return request. Refused if the order is not eligible.
     """
-
-    order = order_service.get_order(order_id)
-
-    if not order:
-        return "Order not found."
-
-    return return_action.create_return(order)
+    return return_action.create_return(order_id)
 
 @tool
 def escalate_tool(issue_details: str):
